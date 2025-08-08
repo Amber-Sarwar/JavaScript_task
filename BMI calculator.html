@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript: BMI Calculator</title>
+    <style>
+        .converter-container{
+            width: 50%;
+            margin:5vh auto;
+            border-radius: 1rem;
+            box-shadow: 0 0 15px #3b3b3b;
+            min-height: 90vh;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .converter-container h1{
+            background-color: rgb(0, 78, 78);
+            color: white;
+            width: 100%;
+            margin: 0 0 10px;
+            text-align: center;
+            padding:30px 0;
+            border-radius: 1rem  1rem 0 0;
+        }
+        .converter-container .body{
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            height: 60vh;
+
+        }
+        label{
+            display: inline;
+        }
+        label,input{
+            margin: 10px;
+            font-size: 1rem;
+            width: 50%;
+        }
+        input{
+            display: block;
+            padding: 15px;
+            border-radius: 10px;
+            width: 50%;
+        }
+        #bmi-id,#category{
+            padding: 15px;
+            border-radius: 10px;
+            width: 50%;
+            border: 2px solid grey;
+            font-size: 1rem;
+            margin: 10px;
+        }
+        .error{
+            color: red;
+            margin: 20px;
+        }
+        .body div{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        @media (max-width:992px){
+            label{
+                display: block;
+            }
+            .converter-container{
+                width: 90%;
+            }
+            label ,input,#bmi-id{
+                font-size: 1rem;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="converter-container">
+    <h1>Body Mass Index</h1>
+        <form action="" id="test">
+            <div class="body">
+                <div>
+                    <label for="">Enter weight:</label>
+                    <input type="number" name="" id="user_weight" placeholder="Enter weight in kg">
+                </div>
+                <div>
+                    <label for="">Enter height:</label>
+                    <input type="number" name="" id="user_height" placeholder="Enter height in feet">
+                </div>
+                <div id="error" style="color: red;margin: 10px 0;"></div>
+                <div>
+                    <label for="">BMI:</label>
+                    <div id="bmi-id"> </div>
+                </div>
+                <div>
+                    <label for="">Category:</label>
+                    <div id="category"> </div>
+                </div>
+        </div>
+        </form>
+    </div>
+        
+<script>
+   function BMI_Calculator(){
+    event.preventDefault();             
+    weight=parseFloat(document.getElementById("user_weight").value);
+    height=parseFloat(document.getElementById("user_height").value);
+    height_meters=height*0.3048;
+    if(!isNaN(weight) && !isNaN(height) && weight>0 && height>0)
+   {
+    document.getElementById("error").innerText="";
+    let bmi=weight/(height_meters*height_meters);
+    document.getElementById("bmi-id").innerText=bmi.toFixed(2);
+    category=document.getElementById("category");
+    if (bmi < 18.5) {
+        category.innerText = "Underweight";
+      } else if (bmi < 24.9) {
+        category.innerText = "Normal weight";
+      } else if (bmi < 29.9) {
+        category.innerText = "Overweight";
+      } else {
+        category.innerText = "Obese";
+      }
+    }
+    else{
+        document.getElementById("error").innerText="Enter correct values for height and weight";
+    }
+   }
+   document.getElementById("user_height").addEventListener("input",BMI_Calculator);
+   
+
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript: Time Converter</title>
+    <style>
+        .converter-container{
+            width: 50%;
+            margin:15vh auto;
+            border-radius: 1rem;
+            box-shadow: 0 0 15px #3b3b3b;
+            min-height: 70vh;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .converter-container h1{
+            background-color: rgb(0, 78, 78);
+            color: white;
+            width: 100%;
+            margin: 0 0 10px;
+            text-align: center;
+            padding:30px 0;
+            border-radius: 1rem  1rem 0 0;
+        }
+        .converter-container .body{
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            height: 50vh;
+        }
+        label{
+            display: inline;
+        }
+        label,input{
+            margin: 10px;
+            font-size: 1.5rem;
+        }
+        input{
+            display: block;
+            padding: 15px;
+            border-radius: 10px;
+            width: 50%;
+        }
+        #time-hours{
+            padding: 15px;
+            border-radius: 10px;
+            width: 50%;
+            border: 2px solid grey;
+            font-size: 1.5rem;
+        }
+        .error{
+            color: red;
+            margin: 10px;
+        }
+        @media (max-width:992px){
+            label{
+                display: block;
+            }
+            .body div{
+                flex-direction: column;
+            }
+            .converter-container{
+                width: 90%;
+            }
+            label ,input,#next-number{
+                font-size: 1rem;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="converter-container">
+    <h1>Time Converter</h1>
+        <div class="body">
+            <label for="">Time in hours</label>
+        <input type="number" name="" id="time-seconds" placeholder="Enter your time in hours">
+        <div class="error" id="error"></div>
+    <label for="">Time in seconds</label>
+        <div id="time-hours">0</div>
+        </div>
+    </div>
+<script>
+   function converter(){
+
+    error=document.getElementById("error");
+    document.getElementById("time-seconds").addEventListener("input",function converter(){let time=document.getElementById("time-seconds").value;
+    if(time>0||time==""){
+        error.innerText="";
+        time_hours=time*3600;
+        document.getElementById("time-hours").innerText=time_hours+" seconds";
+        return;
+    }
+    error.innerText="Enter A valid Time";
+    })
+   }
+   converter();
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript: Age Converter</title>
+    <style>
+        .converter-container{
+            width: 50%;
+            margin:15vh auto;
+            border-radius: 1rem;
+            box-shadow: 0 0 15px #3b3b3b;
+            min-height: 70vh;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .converter-container h1{
+            background-color: rgb(0, 78, 78);
+            color: white;
+            width: 100%;
+            margin: 0 0 10px;
+            text-align: center;
+            padding:30px 0;
+            border-radius: 1rem  1rem 0 0;
+        }
+        .converter-container .body{
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            padding: auto;
+            height: 50vh;
+        }
+        label{
+            display: inline;
+        }
+        label,input{
+            margin: 10px;
+            font-size: 1.5rem;
+        }
+        input{
+            display: block;
+            padding: 15px;
+            border-radius: 10px;
+            width: 50%;
+        }
+        #age-years{
+            padding: 15px;
+            border-radius: 10px;
+            width: 50%;
+            border: 2px solid grey;
+            font-size: 1.5rem;
+        }
+        @media (max-width:992px){
+            label{
+                display: block;
+            }
+            .body div{
+                flex-direction: column;
+            }
+            .converter-container{
+                width: 90%;
+            }
+            label ,input,#age-years{
+                font-size: 1rem;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="converter-container">
+    <h1>Age Converter</h1>
+        <div class="body">
+            <label for="">Age in years</label>
+        <input type="number" name="" id="age-days" placeholder="Enter your age in years">
+        <div id="error" style="color: red;margin: 10px 0;"></div>
+    <label for="">Age in days</label>
+        <div id="age-years">0</div>
+        </div>
+    </div>
+<script>
+   function converter(){
+    document.getElementById("age-days").addEventListener("input",function converter(){let age=document.getElementById("age-days").value;
+    if(age>0 || age===""){
+        document.getElementById("error").innerText="";
+        age_years=age*365;
+        document.getElementById("age-years").innerText=age_years+" days";
+        return;
+    }
+    document.getElementById("error").innerText="Age must be greater than zero";
+    })
+   }
+   converter();
+</script>
+</body>
+</html>

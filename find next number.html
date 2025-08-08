@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript: Next Number</title>
+    <style>
+        .converter-container{
+            width: 50%;
+            margin:15vh auto;
+            border-radius: 1rem;
+            box-shadow: 0 0 15px #3b3b3b;
+            min-height: 70vh;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .converter-container h1{
+            background-color: rgb(0, 78, 78);
+            color: white;
+            width: 100%;
+            margin: 0 0 10px;
+            text-align: center;
+            padding:30px 0;
+            border-radius: 1rem  1rem 0 0;
+        }
+        .converter-container .body{
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            padding: auto;
+            height: 50vh;
+        }
+        label{
+            display: inline;
+        }
+        label,input{
+            margin: 10px;
+            font-size: 1.5rem;
+        }
+        input{
+            display: block;
+            padding: 15px;
+            border-radius: 10px;
+            width: 50%;
+        }
+        #next-number{
+            padding: 15px;
+            border-radius: 10px;
+            width: 50%;
+            border: 2px solid grey;
+            font-size: 1.5rem;
+        }
+        .error{
+            color: red;
+            margin: 20px;
+        }
+        @media (max-width:992px){
+            label{
+                display: block;
+            }
+            .body div{
+                flex-direction: column;
+            }
+            .converter-container{
+                width: 90%;
+            }
+            label ,input,#next-number{
+                font-size: 1rem;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="converter-container">
+    <h1>Next Number</h1>
+        <div class="body">
+        <label for="">Enter Number:</label>
+        <input type="number" name="" id="number_user" placeholder="Enter number">
+        <label for="">Next Number:</label>
+        <div id="next-number"></div>
+        </div>
+    </div>
+<script>
+   function find_number(){
+    if(isNaN(document.getElementById("number_user").value)){
+        return;
+    }
+    document.getElementById("number_user").addEventListener("input",function converter(){
+        let time=parseInt(document.getElementById("number_user").value);
+    let next_number=time+1;
+    document.getElementById("next-number").innerText=next_number;
+
+    })
+   }
+</script>
+</body>
+</html>
